@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2b1d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Menü Paneli</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="panel.css">
+  <script src="config.js"></script>
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <div id="demo-bant" hidden>DEMO · Değişiklikler yalnızca bu cihazda saklanır. Menüye bakmak için üstteki "Menüyü gör" düğmesine basın.</div>
+  <header id="ust"></header>
+  <main id="ana"><p class="yukleniyor">Yükleniyor…</p></main>
+  <nav id="alt" hidden>
+    <button type="button" data-git="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Menü</span></button>
+    <button type="button" data-git="toplu"><svg viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Toplu fiyat</span></button>
+    <button type="button" data-git="ayar"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Kafe bilgileri</span></button>
+  </nav>
+  <dialog id="sayfa" class="sheet"><div class="sheet-ic"></div></dialog>
+  <div id="bildirim" class="toast" role="status" hidden></div>
+</body>
+</html>

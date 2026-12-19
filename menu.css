@@ -1,0 +1,63 @@
+:root {
+  --koyu: #2b1d14;
+  --kagit: #faf6ef;
+  --kart: #fff;
+  --yazi: #2a211b;
+  --soluk: #7a6d62;
+  --cizgi: #eadfce;
+  --vurgu: #b5651d;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--kagit); color: var(--yazi); font: 15.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+#demo-bant { background: #f2b33d; color: #3b2a05; font-size: 12.5px; font-weight: 600; text-align: center; padding: 6px 12px; }
+#demo-bant a { color: inherit; }
+.yukleniyor { text-align: center; color: var(--soluk); padding: 60px 16px; }
+
+#bas { background: var(--koyu); color: #fff; padding: 26px 18px 18px; padding-top: calc(26px + env(safe-area-inset-top)); }
+.bas-ic { max-width: 680px; margin: 0 auto; }
+#bas h1 { margin: 0; font: 700 30px/1.1 "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -.01em; }
+.alt-baslik { margin: 4px 0 0; opacity: .75; }
+.bilgi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13.5px; }
+.bilgi > * { background: rgba(255,255,255,.1); border-radius: 999px; padding: 6px 12px; }
+.wifi { border: 0; color: #fff; font: inherit; cursor: pointer; text-align: left; }
+.wifi u { opacity: .7; margin-left: 4px; }
+
+#kategoriler { position: sticky; top: 0; z-index: 10; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: rgba(250,246,239,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cizgi); padding: 10px 16px; }
+#kategoriler::-webkit-scrollbar { display: none; }
+#kategoriler a { flex: none; text-decoration: none; color: var(--yazi); font-weight: 600; font-size: 14px; border: 1px solid var(--cizgi); background: #fff; border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+#kategoriler a.secili { background: var(--koyu); border-color: var(--koyu); color: #fff; }
+
+#menu { max-width: 680px; margin: 0 auto; padding: 6px 14px 10px; }
+.kat h2 { font: 700 21px/1.2 "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 22px 4px 10px; }
+.kat ul { list-style: none; margin: 0; padding: 0; background: var(--kart); border-radius: 16px; box-shadow: 0 1px 2px rgba(43,29,20,.05), 0 6px 18px rgba(43,29,20,.05); }
+.urun { display: flex; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--cizgi); }
+.urun:last-child { border-bottom: 0; }
+.urun-ic { flex: 1; min-width: 0; }
+.urun-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.urun h3 { margin: 0; font-size: 16px; font-weight: 650; }
+.urun p { margin: 3px 0 0; color: var(--soluk); font-size: 13.5px; }
+.fiyat { white-space: nowrap; color: var(--vurgu); font-size: 16px; }
+.fiyatlar { display: grid; justify-items: end; gap: 1px; white-space: nowrap; }
+.fiyatlar small { color: var(--soluk); font-size: 12px; }
+.fiyatlar b { color: var(--vurgu); }
+.urun.yok h3, .urun.yok p { opacity: .5; }
+.yok-rozet { white-space: nowrap; font-size: 12px; font-weight: 700; color: #8a5a00; background: #fbefd6; border-radius: 6px; padding: 2px 7px; }
+.foto { flex: none; border: 0; padding: 0; background: #eee; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.urun.yok .foto { opacity: .5; }
+
+#son { max-width: 680px; margin: 0 auto; padding: 18px 18px calc(30px + env(safe-area-inset-bottom)); text-align: center; color: var(--soluk); font-size: 13.5px; }
+#son p { margin: 6px 0; }
+#son .not { color: var(--yazi); }
+.baglar { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.baglar a { color: var(--vurgu); font-weight: 650; text-decoration: none; }
+.guncel { font-size: 12px; opacity: .8; }
+
+#foto-buyuk { border: 0; padding: 0; background: transparent; max-width: min(92vw, 640px); }
+#foto-buyuk::backdrop { background: rgba(0,0,0,.8); }
+#foto-buyuk img { width: 100%; border-radius: 14px; display: block; }
+#foto-buyuk .kapat { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 22px; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 100; background: #2a211b; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
