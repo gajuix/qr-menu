@@ -183,3 +183,4 @@ a.btn { text-decoration: none; color: inherit; }
 #ana > .kart + .kart, #ana > form + .kart, #ana > .kart + form { margin-top: 12px; }
 .dugmeler.yapiskan { bottom: calc(70px + env(safe-area-inset-bottom)); }
 #alt { grid-template-columns: repeat(3, 1fr); }
+#ust .kucuk-btn { white-space: nowrap; flex: none; }
