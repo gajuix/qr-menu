@@ -19,7 +19,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--kagit); color: var(--yazi);
-  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 15px/1.45 "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -36,7 +36,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -.01em; }
 body.demo #ust { top: 0; }
 .ust-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; max-width: 960px; margin: 0 auto; }
 .isletme { font-size: 12px; opacity: .72; letter-spacing: .02em; }
-#ust h1 { font-size: 21px; font-weight: 750; }
+#ust h1 { font-size: 23px; font-weight: 600; font-family: "Fraunces", Georgia, serif; letter-spacing: -.01em; }
 .ust-dugme { display: flex; gap: 8px; align-items: center; }
 #ana { max-width: 760px; margin: 0 auto; padding: 12px 12px 24px; }
 

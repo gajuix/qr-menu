@@ -11,6 +11,13 @@ function bildir(metin) {
   bildir.z = setTimeout(() => { t.hidden = true; }, 2200);
 }
 
+// Tek fiyatlı, satışta olan ürün: ad ile fiyat aynı satırda, arası noktalı.
+function tekFiyat(u) {
+  if (u.tukendi) return false;
+  const f = (u.fiyatlar || []).filter((x) => x && x.fiyat != null && x.fiyat !== '');
+  return f.length === 1 && !f[0].ad;
+}
+
 function fiyatHtml(u) {
   const f = (u.fiyatlar || []).filter((x) => x && x.fiyat != null && x.fiyat !== '');
   if (!f.length) return '';
@@ -30,6 +37,7 @@ function ciz(m) {
   bas.style.backgroundImage = i.kapak ? `linear-gradient(180deg, rgba(24,14,8,.15) 0%, rgba(24,14,8,.55) 45%, rgba(24,14,8,.92) 100%), url(${JSON.stringify(String(i.kapak))})` : '';
   bas.innerHTML = `
     <div class="bas-ic">
+      <p class="ust-yazi">Menü</p>
       <h1>${esc(i.ad || 'Menü')}</h1>
       ${i.altBaslik ? `<p class="alt-baslik">${esc(i.altBaslik)}</p>` : ''}
       <div class="bilgi">
@@ -40,16 +48,16 @@ function ciz(m) {
 
   $('#kategoriler').innerHTML = kats.map((k, n) => `<a href="#k-${esc(k.id)}" class="${n === 0 ? 'secili' : ''}" data-k="${esc(k.id)}">${esc(k.ad)}</a>`).join('');
 
-  $('#menu').innerHTML = kats.length ? kats.map((k) => `
+  $('#menu').innerHTML = kats.length ? kats.map((k, n) => `
     <section id="k-${esc(k.id)}" class="kat">
-      <h2>${esc(k.ad)} <span class="adet">${k.urunler.length}</span></h2>
+      <h2><span class="no">${String(n + 1).padStart(2, '0')}</span><span class="ad">${esc(k.ad)}</span></h2>
       <ul>
         ${k.urunler.map((u) => `
           <li class="urun${u.tukendi ? ' yok' : ''}${u.foto ? ' fotolu' : ''}">
             <div class="urun-ic">
-              <h3>${esc(u.ad)}</h3>
+              ${tekFiyat(u) ? `<div class="satir"><h3>${esc(u.ad)}</h3><span class="nokta"></span>${fiyatHtml(u)}</div>` : `<h3>${esc(u.ad)}</h3>`}
               ${u.aciklama ? `<p>${esc(u.aciklama)}</p>` : ''}
-              <div class="urun-alt">${u.tukendi ? '<span class="yok-rozet">Şu an yok</span>' : fiyatHtml(u)}</div>
+              ${u.tukendi ? '<div class="urun-alt"><span class="yok-rozet">Şu an yok</span></div>' : tekFiyat(u) ? '' : `<div class="urun-alt">${fiyatHtml(u)}</div>`}
             </div>
             ${u.foto ? `<button type="button" class="foto" data-foto="${esc(u.foto)}" aria-label="${esc(u.ad)} fotoğrafı"><img src="${esc(u.foto)}" alt="" loading="lazy"></button>` : ''}
           </li>`).join('')}
