@@ -15,7 +15,7 @@ function fiyatHtml(u) {
   const f = (u.fiyatlar || []).filter((x) => x && x.fiyat != null && x.fiyat !== '');
   if (!f.length) return '';
   if (f.length === 1 && !f[0].ad) return `<b class="fiyat">${fiyatYaz(f[0].fiyat)}</b>`;
-  return `<span class="fiyatlar">${f.map((x) => `<span><small>${esc(x.ad)}</small> <b>${fiyatYaz(x.fiyat)}</b></span>`).join('')}</span>`;
+  return `<span class="fiyatlar">${f.map((x) => `<span>${x.ad ? `<small>${esc(x.ad)}</small> ` : ''}<b>${fiyatYaz(x.fiyat)}</b></span>`).join('')}</span>`;
 }
 
 function ciz(m) {
@@ -25,7 +25,10 @@ function ciz(m) {
     .map((k) => ({ ...k, urunler: (m.urunler || []).filter((u) => u.kategoriId === k.id && !u.gizli) }))
     .filter((k) => k.urunler.length);
 
-  $('#bas').innerHTML = `
+  const bas = $('#bas');
+  bas.classList.toggle('kapakli', !!i.kapak);
+  bas.style.backgroundImage = i.kapak ? `linear-gradient(180deg, rgba(24,14,8,.15) 0%, rgba(24,14,8,.55) 45%, rgba(24,14,8,.92) 100%), url(${JSON.stringify(String(i.kapak))})` : '';
+  bas.innerHTML = `
     <div class="bas-ic">
       <h1>${esc(i.ad || 'Menü')}</h1>
       ${i.altBaslik ? `<p class="alt-baslik">${esc(i.altBaslik)}</p>` : ''}
@@ -39,15 +42,16 @@ function ciz(m) {
 
   $('#menu').innerHTML = kats.length ? kats.map((k) => `
     <section id="k-${esc(k.id)}" class="kat">
-      <h2>${esc(k.ad)}</h2>
+      <h2>${esc(k.ad)} <span class="adet">${k.urunler.length}</span></h2>
       <ul>
         ${k.urunler.map((u) => `
           <li class="urun${u.tukendi ? ' yok' : ''}${u.foto ? ' fotolu' : ''}">
-            ${u.foto ? `<button type="button" class="foto" data-foto="${esc(u.foto)}" aria-label="${esc(u.ad)} fotoğrafı"><img src="${esc(u.foto)}" alt="" loading="lazy"></button>` : ''}
             <div class="urun-ic">
-              <div class="urun-ust"><h3>${esc(u.ad)}</h3>${u.tukendi ? '<span class="yok-rozet">Şu an yok</span>' : fiyatHtml(u)}</div>
+              <h3>${esc(u.ad)}</h3>
               ${u.aciklama ? `<p>${esc(u.aciklama)}</p>` : ''}
+              <div class="urun-alt">${u.tukendi ? '<span class="yok-rozet">Şu an yok</span>' : fiyatHtml(u)}</div>
             </div>
+            ${u.foto ? `<button type="button" class="foto" data-foto="${esc(u.foto)}" aria-label="${esc(u.ad)} fotoğrafı"><img src="${esc(u.foto)}" alt="" loading="lazy"></button>` : ''}
           </li>`).join('')}
       </ul>
     </section>`).join('') : '<p class="yukleniyor">Menü henüz hazırlanıyor.</p>';
@@ -60,6 +64,7 @@ function ciz(m) {
       ${i.telefon ? `<a href="tel:${esc(String(i.telefon).replace(/[^\d+]/g, ''))}">${esc(i.telefon)}</a>` : ''}
       ${i.instagram ? `<a href="https://instagram.com/${esc(String(i.instagram).replace(/^@/, ''))}" rel="noopener">@${esc(String(i.instagram).replace(/^@/, ''))}</a>` : ''}
     </p>
+    ${DEMO ? '<p class="guncel">Demo fotoğrafları: Unsplash</p>' : ''}
     ${g && !isNaN(g) ? `<p class="guncel">Fiyatlar ${g.getDate()} ${AYLAR[g.getMonth()]} ${g.getFullYear()} tarihinde güncellendi.</p>` : ''}`;
 
   olaylar();
@@ -75,7 +80,7 @@ function olaylar() {
   }
   const dlg = $('#foto-buyuk');
   document.querySelectorAll('.foto').forEach((b) => b.addEventListener('click', () => {
-    dlg.querySelector('img').src = b.dataset.foto;
+    dlg.querySelector('img').src = b.dataset.foto.replace(/w=\d+&h=\d+/, 'w=900&h=900');
     dlg.showModal();
   }));
   dlg.addEventListener('click', () => dlg.close());

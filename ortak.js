@@ -3,7 +3,7 @@
 // Canlı: config.js içinde window.MENU_API = 'api.php' olur; menü sayfası menu.json dosyasını okur.
 
 export const DEMO = !window.MENU_API;
-const DEMO_ANAHTAR = 'qr-menu-demo-v1';
+const DEMO_ANAHTAR = 'qr-menu-demo-v2';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -26,6 +26,9 @@ const u = (kategoriId, ad, fiyatlar, aciklama = '', ek = {}) => ({
   fiyatlar: Array.isArray(fiyatlar) ? fiyatlar : [{ ad: '', fiyat: fiyatlar }],
   foto: '', tukendi: false, gizli: false, ...ek
 });
+// Demo fotoğrafları Unsplash'ten (Unsplash Lisansı, ücretsiz kullanım). Canlı sürümde kafe kendi fotoğrafını yükler.
+const us = (id, w = 360, h = 360) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
+const f = (id) => ({ foto: us(id) });
 const boy = (k, b) => [{ ad: 'Küçük', fiyat: k }, { ad: 'Büyük', fiyat: b }];
 
 export function ornekMenu() {
@@ -35,6 +38,7 @@ export function ornekMenu() {
   return {
     isletme: {
       ad: 'Örnek Kafe',
+      kapak: us('photo-1494346480775-936a9f0d0877', 1400, 800),
       altBaslik: 'Kahve, tatlı ve tost',
       saat: 'Her gün 08:00 - 23:00',
       adres: 'Örnek Mah. Örnek Cad. No: 1',
@@ -46,37 +50,37 @@ export function ornekMenu() {
     },
     kategoriler: [sk, sg, cy, si, ta, at],
     urunler: [
-      u(sk.id, 'Espresso', 90, 'Tek shot'),
+      u(sk.id, 'Espresso', 90, 'Tek shot', f('photo-1610889556528-9a770e32642f')),
       u(sk.id, 'Americano', 110),
-      u(sk.id, 'Latte', boy(120, 140)),
-      u(sk.id, 'Cappuccino', boy(120, 140)),
+      u(sk.id, 'Latte', boy(120, 140), 'Çift shot espresso, buharda süt', f('photo-1541167760496-1628856ab772')),
+      u(sk.id, 'Cappuccino', boy(120, 140), '', f('photo-1503240778100-fd245e17a273')),
       u(sk.id, 'Flat White', 130),
       u(sk.id, 'Mocha', boy(135, 155), 'Bitter çikolata ile'),
-      u(sk.id, 'Türk Kahvesi', 80, 'Lokum ile'),
+      u(sk.id, 'Türk Kahvesi', 80, 'Lokum ile', f('photo-1566346289644-4e9c3dce657d')),
       u(sk.id, 'Filtre Kahve', boy(100, 120)),
-      u(sg.id, 'Ice Latte', 140),
+      u(sg.id, 'Ice Latte', 140, '', f('photo-1461023058943-07fcbe16d735')),
       u(sg.id, 'Ice Americano', 120),
       u(sg.id, 'Cold Brew', 145, '18 saat soğuk demleme', { tukendi: true }),
       u(sg.id, 'Iced Mocha', 155),
-      u(cy.id, 'Çay', 25, 'İnce belli bardak'),
+      u(cy.id, 'Çay', 25, 'İnce belli bardak', f('photo-1715017245474-5533582014a3')),
       u(cy.id, 'Fincan Çay', 40),
       u(cy.id, 'Bitki Çayı', 80, 'Ihlamur, adaçayı ya da kuşburnu'),
       u(cy.id, 'Sahlep', 110, 'Tarçın ile'),
-      u(cy.id, 'Sıcak Çikolata', 120),
-      u(si.id, 'Ev Yapımı Limonata', 100),
+      u(cy.id, 'Sıcak Çikolata', 120, '', f('photo-1517578239113-b03992dcdd25')),
+      u(si.id, 'Ev Yapımı Limonata', 100, 'Taze nane ile', f('photo-1507281549113-040fcfef650e')),
       u(si.id, 'Taze Portakal Suyu', 120),
       u(si.id, 'Ayran', 40),
       u(si.id, 'Soda', 40),
       u(si.id, 'Su', 20),
-      u(ta.id, 'San Sebastian', 190),
-      u(ta.id, 'Frambuazlı Cheesecake', 180),
-      u(ta.id, 'Brownie', 150, 'Sıcak servis edilir'),
-      u(ta.id, 'Tiramisu', 170),
+      u(ta.id, 'San Sebastian', 190, 'Günlük, dilim', f('photo-1638519651608-412009302a02')),
+      u(ta.id, 'Frambuazlı Cheesecake', 180, '', f('photo-1524351199678-941a58a3df50')),
+      u(ta.id, 'Brownie', 150, 'Sıcak servis edilir, dondurma ile', f('photo-1624353365286-3f8d62daad51')),
+      u(ta.id, 'Tiramisu', 170, '', f('photo-1712262582533-dcf8deba14a3')),
       u(ta.id, 'Kurabiye', 60, 'Günlük, tane fiyatı'),
-      u(at.id, 'Kaşarlı Tost', 140),
+      u(at.id, 'Kaşarlı Tost', 140, '', f('photo-1528736235302-52922df5c122')),
       u(at.id, 'Karışık Tost', 170, 'Kaşar, sucuk, domates'),
-      u(at.id, 'Simit Tabağı', 160, 'Simit, beyaz peynir, domates, salatalık, zeytin'),
-      u(at.id, 'Avokadolu Sandviç', 210, 'Ekşi maya ekmek, avokado, yumurta')
+      u(at.id, 'Simit Tabağı', 160, 'Simit, beyaz peynir, domates, salatalık, zeytin', f('photo-1703630162269-2b77792e07a2')),
+      u(at.id, 'Avokadolu Sandviç', 210, 'Ekşi maya ekmek, avokado, yumurta', f('photo-1613769049987-b31b641f25b1'))
     ],
     guncelleme: new Date().toISOString()
   };

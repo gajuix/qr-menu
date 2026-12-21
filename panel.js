@@ -435,6 +435,7 @@ function ayarGorunum() {
     <form class="kart ayar-form" id="isletme-form" novalidate>
       <h3>Menünün üstünde ve altında görünenler</h3>
       ${alan('ad', 'Kafe adı', i.ad, 'maxlength="60"')}
+      <div class="alan"><label>Kapak fotoğrafı (menünün en üstünde)</label><div id="kapak-alan"></div></div>
       ${alan('altBaslik', 'Kısa tanıtım (isteğe bağlı)', i.altBaslik, 'maxlength="80" placeholder="ör. Kahve, tatlı ve tost"')}
       ${alan('saat', 'Çalışma saatleri', i.saat, 'maxlength="80" placeholder="ör. Her gün 08:00 - 23:00"')}
       <div class="iki">${alan('wifiAd', 'Wi-Fi adı', i.wifiAd, 'maxlength="40" autocomplete="off"')}${alan('wifiSifre', 'Wi-Fi şifresi', i.wifiSifre, 'maxlength="40" autocomplete="off"')}</div>
@@ -463,11 +464,30 @@ function ayarGorunum() {
     </form>
     <section class="kart"><button type="button" class="btn tehlike-cizgi" id="cikis">Bu cihazda çıkış yap</button></section>`}`;
 
+  let kapak = i.kapak || '';
+  const kapakHtml = () => kapak
+    ? `<div class="foto-on kapak-on"><img src="${esc(kapak)}" alt=""><div><label class="btn kucuk-btn">Değiştir<input type="file" accept="image/*" id="kapak-sec" hidden></label><button type="button" class="btn kucuk-btn tehlike-cizgi" id="kapak-kaldir">Kaldır</button></div></div>`
+    : `<label class="btn genis kesik">Kapak fotoğrafı ekle (isteğe bağlı)<input type="file" accept="image/*" id="kapak-sec" hidden></label>`;
+  const kapakOlaylari = () => {
+    $('#kapak-alan').innerHTML = kapakHtml();
+    $('#kapak-sec')?.addEventListener('change', async (e) => {
+      const d = e.target.files && e.target.files[0];
+      if (!d) return;
+      $('#kapak-alan').innerHTML = '<p class="kucuk">Fotoğraf hazırlanıyor…</p>';
+      try {
+        kapak = await depo.fotoYukle(await fotoKucult(d, depo.demo ? 1000 : 1600, depo.demo ? 0.7 : 0.8));
+      } catch (err) { bildir(err.message, true); }
+      kapakOlaylari();
+    });
+    $('#kapak-kaldir')?.addEventListener('click', () => { kapak = ''; kapakOlaylari(); });
+  };
+  kapakOlaylari();
+
   $('#isletme-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => $('#i-' + id).value.trim();
     if (!v('ad')) { bildir('Kafe adını yazın.', true); return; }
-    M.isletme = { ad: v('ad'), altBaslik: v('altBaslik'), saat: v('saat'), wifiAd: v('wifiAd'), wifiSifre: v('wifiSifre'), adres: v('adres'), telefon: v('telefon'), instagram: v('instagram').replace(/^@/, ''), not: v('not') };
+    M.isletme = { ad: v('ad'), kapak, altBaslik: v('altBaslik'), saat: v('saat'), wifiAd: v('wifiAd'), wifiSifre: v('wifiSifre'), adres: v('adres'), telefon: v('telefon'), instagram: v('instagram').replace(/^@/, ''), not: v('not') };
     $('#ust h1').textContent = M.isletme.ad;
     kaydet('Bilgiler kaydedildi');
   });
